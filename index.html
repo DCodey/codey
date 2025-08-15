@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codey — Tecnología y creatividad</title>
+  <meta name="description"
+    content="Landing page moderna basada en el brochure de Codey. Presentación, beneficios, galería y contacto." />
+  <meta name="theme-color" content="#0b0f1a">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#6c7cff',
+            brandDark: '#4d4dff',
+            dark: '#0b0f1a',
+            light: '#f8fafc',
+            muted: '#94a3b8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',
+            'btn': '0 4px 15px rgba(108, 124, 255, 0.3)',
+          },
+          backdropBlur: {
+            xs: '2px',
+          }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .bg-glass {
+        @apply bg-opacity-80 backdrop-blur-md backdrop-filter;
+      }
+      .transition-smooth {
+        @apply transition-all duration-300 ease-in-out;
+      }
+    }
+  </style>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body class="bg-dark text-light font-sans antialiased">
+  <!-- Header -->
+  <header class="fixed w-full z-50 transition-all duration-300 bg-dark/0 backdrop-blur-0" id="main-header">
+    <div class="container mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#inicio" class="flex items-center space-x-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brandDark flex items-center justify-center text-dark font-black text-xl transition-transform group-hover:rotate-12 group-hover:scale-110 shadow-btn">
+            ⚡
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-brand to-brandDark bg-clip-text text-transparent">Codey</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-1" aria-label="Desktop navigation">
+          <a href="#inicio" class="px-4 py-2 text-sm font-medium text-light/80 hover:text-white transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-brand after:to-brandDark after:transition-all after:duration-300 hover:after:w-3/4">
+            Inicio
+          </a>
+          <a href="#beneficios" class="px-4 py-2 text-sm font-medium text-light/80 hover:text-white transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-brand after:to-brandDark after:transition-all after:duration-300 hover:after:w-3/4">
+            Beneficios
+          </a>
+          <a href="#galeria" class="px-4 py-2 text-sm font-medium text-light/80 hover:text-white transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-brand after:to-brandDark after:transition-all after:duration-300 hover:after:w-3/4">
+            Galería
+          </a>
+          <a href="#contacto" class="px-4 py-2 text-sm font-medium text-light/80 hover:text-white transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-brand after:to-brandDark after:transition-all after:duration-300 hover:after:w-3/4">
+            Contacto
+          </a>
+          <a href="#contacto" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-brand to-brandDark text-dark font-semibold text-sm rounded-lg shadow-btn hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+            Hablemos
+          </a>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-light/80 hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-brand/50" aria-label="Menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="md:hidden hidden bg-dark/95 backdrop-blur-md border-t border-white/5">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex flex-col space-y-4">
+          <a href="#inicio" class="block px-4 py-3 text-base font-medium text-light/90 hover:text-white hover:bg-white/5 rounded-lg transition-colors duration-200">
+            Inicio
+          </a>
+          <a href="#beneficios" class="block px-4 py-3 text-base font-medium text-light/90 hover:text-white hover:bg-white/5 rounded-lg transition-colors duration-200">
+            Beneficios
+          </a>
+          <a href="#galeria" class="block px-4 py-3 text-base font-medium text-light/90 hover:text-white hover:bg-white/5 rounded-lg transition-colors duration-200">
+            Galería
+          </a>
+          <a href="#contacto" class="block px-4 py-3 text-base font-medium text-light/90 hover:text-white hover:bg-white/5 rounded-lg transition-colors duration-200">
+            Contacto
+          </a>
+          <a href="#contacto" class="block px-4 py-3 mt-2 text-center bg-gradient-to-r from-brand to-brandDark text-dark font-semibold rounded-lg shadow-btn hover:shadow-lg transition-all duration-300">
+            Hablemos
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Add padding to account for fixed header -->
+  <div class="pt-20">
+
+  <main id="inicio" class="relative min-h-screen flex items-center pt-16 pb-20 md:py-24 overflow-hidden">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-dark via-dark/95 to-dark/80"></div>
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+      <div class="absolute top-0 right-0 w-1/3 h-1/3 bg-brand/5 rounded-full filter blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-brand/10 rounded-full filter blur-3xl opacity-70 animate-blob"></div>
+    </div>
+
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+        <!-- Hero Content -->
+        <div class="lg:w-1/2 space-y-8 text-center lg:text-left animate-fade-in-up">
+          <div class="inline-flex items-center space-x-2 px-4 py-1.5 text-sm font-medium bg-white/5 text-brand rounded-full backdrop-blur-sm border border-white/5 transition-all duration-300 hover:bg-white/10">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand/80 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand"></span>
+            </span>
+            <span>¡Ahora con IA integrada!</span>
+          </div>
+          
+          <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-100 to-gray-300">
+            Soluciones tecnológicas con 
+            <span class="relative">
+              <span class="relative z-10 bg-gradient-to-r from-brand to-brandDark bg-clip-text text-transparent">
+                impacto real
+              </span>
+              <span class="absolute -bottom-2 left-0 w-full h-3 bg-brand/20 -z-0 rounded-full"></span>
+            </span>.
+          </h1>
+          
+          <p class="text-lg md:text-xl text-light/70 max-w-2xl leading-relaxed">
+            Transformamos ideas en experiencias digitales excepcionales que generan resultados medibles. 
+            <span class="hidden md:inline-block">Diseño centrado en el usuario, desarrollo ágil y tecnología de vanguardia para impulsar tu negocio al siguiente nivel.</span>
+          </p>
+          
+          <div class="flex flex-col sm:flex-row gap-4 pt-4">
+            <a href="#contacto" class="group relative px-8 py-4 bg-gradient-to-r from-brand to-brandDark text-dark font-semibold rounded-lg overflow-hidden transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-brand/20">
+              <span class="relative z-10 flex items-center justify-center gap-2">
+                <span>Hablemos</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </span>
+              <span class="absolute inset-0 bg-gradient-to-r from-brand/90 to-brandDark/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+            </a>
+            <a href="#beneficios" class="group flex items-center justify-center gap-2 px-8 py-4 border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-300 rounded-lg font-medium text-center">
+              <span>Ver más</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-8 max-w-md">
+            <div class="text-center">
+              <div class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-brand to-brandDark bg-clip-text text-transparent">+100</div>
+              <div class="text-xs md:text-sm text-light/60">Proyectos</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-brand to-brandDark bg-clip-text text-transparent">+50</div>
+              <div class="text-xs md:text-sm text-light/60">Clientes</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-brand to-brandDark bg-clip-text text-transparent">5★</div>
+              <div class="text-xs md:text-sm text-light/60">Calificación</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Hero Image -->
+        <div class="lg:w-1/2 relative">
+          <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-gradient-to-br from-dark/50 to-dark/30 backdrop-blur-sm">
+            <img 
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+              alt="Desarrollo web y móvil"
+              class="w-full h-auto rounded-2xl transform transition-all duration-700 hover:scale-105"
+              loading="eager"
+            >
+            <!-- Floating elements -->
+            <div class="absolute -top-4 -right-4 bg-brand/90 text-dark text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg animate-float">
+              ¡Nuevo!
+            </div>
+          </div>
+          
+          <!-- Decorative elements -->
+          <div class="absolute -top-10 -left-10 w-40 h-40 bg-brand/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+          <div class="absolute -bottom-20 -right-20 w-72 h-72 bg-brand/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+          <div class="absolute top-1/2 -right-20 w-24 h-24 bg-brand/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="beneficios" class="py-20 bg-dark/30 relative overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-brand/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+    <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-brand/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+    
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Por qué Codey?</h2>
+        <p class="text-lg text-light/80">Basado en nuestro brochure: combinamos creatividad, ingeniería y acompañamiento cercano para que tu producto crezca.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Feature 1 -->
+        <div class="group bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-6 transition-all duration-300 hover:bg-white/10 hover:border-brand/20">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand/20 to-brand/40 flex items-center justify-center text-2xl mb-6 transition-transform duration-300 group-hover:scale-110">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <span class="inline-block px-3 py-1 text-xs font-semibold bg-brand/10 text-brand rounded-full mb-4">Calidad</span>
+          <h3 class="text-xl font-bold mb-3">Entrega excepcional</h3>
+          <p class="text-light/70">Sobrepasamos expectativas con cada proyecto, asegurando resultados de la más alta calidad.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="group bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-6 transition-all duration-300 hover:bg-white/10 hover:border-brand/20">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand/20 to-brand/40 flex items-center justify-center text-2xl mb-6 transition-transform duration-300 group-hover:scale-110">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <span class="inline-block px-3 py-1 text-xs font-semibold bg-brand/10 text-brand rounded-full mb-4">Seguridad</span>
+          <h3 class="text-xl font-bold mb-3">Protegemos tus datos</h3>
+          <p class="text-light/70">Implementamos las mejores prácticas de seguridad para mantener tu información a salvo.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="group bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-6 transition-all duration-300 hover:bg-white/10 hover:border-brand/20">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand/20 to-brand/40 flex items-center justify-center text-2xl mb-6 transition-transform duration-300 group-hover:scale-110">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+          </div>
+          <span class="inline-block px-3 py-1 text-xs font-semibold bg-brand/10 text-brand rounded-full mb-4">Soporte</span>
+          <h3 class="text-xl font-bold mb-3">Asistencia 24/7</h3>
+          <p class="text-light/70">Nuestro equipo está disponible para resolver cualquier duda o inconveniente que puedas tener.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="group bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-6 transition-all duration-300 hover:bg-white/10 hover:border-brand/20">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand/20 to-brand/40 flex items-center justify-center text-2xl mb-6 transition-transform duration-300 group-hover:scale-110">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <span class="inline-block px-3 py-1 text-xs font-semibold bg-brand/10 text-brand rounded-full mb-4">Rendimiento</span>
+          <h3 class="text-xl font-bold mb-3">Optimización máxima</h3>
+          <p class="text-light/70">Desarrollamos soluciones rápidas y eficientes para una experiencia de usuario excepcional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="py-20 bg-dark/30 relative overflow-hidden">
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Galería</h2>
+        <p class="text-lg text-light/80">Algunos proyectos, equipos y momentos que nos inspiran.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Gallery Item 1 -->
+        <div class="group relative overflow-hidden rounded-xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02]">
+          <div class="aspect-w-16 aspect-h-9 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1400&auto=format&fit=crop"
+              alt="Equipo colaborando"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <h3 class="text-white text-xl font-semibold mb-1">Trabajo en Equipo</h3>
+              <p class="text-white/80 text-sm">Colaboración efectiva para resultados excepcionales</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 2 -->
+        <div class="group relative overflow-hidden rounded-xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02]">
+          <div class="aspect-w-16 aspect-h-9 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1400&auto=format&fit=crop"
+              alt="Código en pantalla"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <h3 class="text-white text-xl font-semibold mb-1">Desarrollo de Software</h3>
+              <p class="text-white/80 text-sm">Código limpio y arquitectura sólida</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Gallery Item 3 -->
+        <div class="group relative overflow-hidden rounded-xl shadow-2xl transform transition-all duration-500 hover:scale-[1.02] sm:col-span-2 lg:col-span-1">
+          <div class="aspect-w-16 aspect-h-9 w-full">
+            <img 
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+              alt="Diseño de interfaz"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <h3 class="text-white text-xl font-semibold mb-1">Diseño UI/UX</h3>
+              <p class="text-white/80 text-sm">Experiencias digitales intuitivas y hermosas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto-redes-sociales" class="py-20 bg-dark/30 relative overflow-hidden">
+    <div class="container mx-auto px-6 relative z-10 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Síguenos</h2>
+      <p class="text-lg text-light/80">Conéctate con nosotros para más contenido, lanzamientos y tips.</p>
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/codeyOficial" target="_blank" rel="noreferrer noopener" 
+          class="group relative bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-4 transition-all duration-300 hover:bg-white/10 hover:border-brand/20 hover:shadow-lg hover:-translate-y-1">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-purple-600/30 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <circle cx="18" cy="6" r="1" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="font-medium text-sm">Instagram</span>
+            <span class="text-xs text-light/60 group-hover:text-brand transition-colors">@codeyOficial</span>
+          </div>
+        </a>
+
+        <!-- Twitter -->
+        <a href="https://twitter.com/codey_oficial" target="_blank" rel="noreferrer noopener"
+          class="group relative bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-4 transition-all duration-300 hover:bg-white/10 hover:border-brand/20 hover:shadow-lg hover:-translate-y-1">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400/20 to-cyan-500/30 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+              </svg>
+            </div>
+            <span class="font-medium text-sm">Twitter</span>
+            <span class="text-xs text-light/60 group-hover:text-brand transition-colors">@codey_oficial</span>
+          </div>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/company/codey" target="_blank" rel="noreferrer noopener"
+          class="group relative bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-4 transition-all duration-300 hover:bg-white/10 hover:border-brand/20 hover:shadow-lg hover:-translate-y-1">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600/20 to-blue-700/30 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </div>
+            <span class="font-medium text-sm">LinkedIn</span>
+            <span class="text-xs text-light/60 group-hover:text-brand transition-colors">/company/codey</span>
+          </div>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/codey" target="_blank" rel="noreferrer noopener"
+          class="group relative bg-white/5 backdrop-blur-sm border border-white/5 rounded-xl p-4 transition-all duration-300 hover:bg-white/10 hover:border-brand/20 hover:shadow-lg hover:-translate-y-1">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gray-700/20 to-gray-900/30 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <span class="font-medium text-sm">GitHub</span>
+            <span class="text-xs text-light/60 group-hover:text-brand transition-colors">/codey</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/5 bg-dark/50 backdrop-blur-sm">
+    <div class="container mx-auto px-6 py-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <!-- Logo and copyright -->
+        <div class="flex items-center space-x-3 mb-4 md:mb-0">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brandDark flex items-center justify-center text-dark font-black text-sm">
+            ⚡
+          </div>
+          <span class="text-sm text-light/80">© <span id="current-year">2023</span> Codey. Todos los derechos reservados.</span>
+        </div>
+        
+        <!-- Social links -->
+        <div class="flex space-x-4">
+          <a href="#" class="text-light/50 hover:text-brand transition-colors duration-200" aria-label="Twitter">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/>
+            </svg>
+          </a>
+          <a href="#" class="text-light/50 hover:text-brand transition-colors duration-200" aria-label="GitHub">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+            </svg>
+          </a>
+          <a href="#" class="text-light/50 hover:text-brand transition-colors duration-200" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="mt-6 pt-6 border-t border-white/5 text-center md:text-right">
+        <p class="text-sm text-light/50">
+          Hecho con <span class="text-brand">❤</span> y mucho café por el equipo de Codey
+        </p>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    // Update current year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+
+</html>
